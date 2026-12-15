@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ユークリッドの互除法ビジュアライザ</title>
+<title>ユークリッドの互除法</title>
 <style>
 :root{color-scheme:light;--ink:#19263b;--muted:#65738a;--line:#ead4c5;--blue:#4169d8;--bg:#fff3e8;--accent:#ed9652}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 8% 0%,#ffe2c8 0,transparent 36rem),radial-gradient(ellipse at 96% 18%,#ffead8 0,transparent 32rem),var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}.wrap{max-width:1000px;margin:auto;padding:38px 22px 58px}h1{font-size:clamp(23px,4vw,34px);letter-spacing:.015em;margin:0 0 15px;padding-left:15px;position:relative}h1:before{content:"";position:absolute;left:0;top:.18em;bottom:.18em;width:5px;border-radius:8px;background:linear-gradient(180deg,#f3a45b,#dd754a);box-shadow:0 2px 6px #d979473d}.card{background:linear-gradient(145deg,#fff 0%,#fffdfa 100%);border:1px solid #e7cbb7;border-radius:20px;padding:20px;box-shadow:0 16px 44px #8d4d2812,0 3px 10px #162b4d0a}.stage{min-height:350px;border-radius:16px;background:linear-gradient(145deg,#fffaf5,#fff4e9);border:1px solid #efd6c2;box-shadow:inset 0 1px 0 #fff,0 4px 14px #b7693010;display:grid;place-items:center;padding:12px;overflow:hidden}svg{display:block;width:100%;height:auto;max-height:500px;touch-action:none;user-select:none}.drag-dot{cursor:grab;touch-action:none}.drag-dot:active{cursor:grabbing}.summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}.metric{position:relative;overflow:hidden;background:linear-gradient(135deg,#fffaf5,#fff4e9);border:1px solid #efd8c5;border-radius:14px;padding:12px 15px 12px 18px;color:var(--muted);font-size:14px;box-shadow:0 3px 10px #8d4d2808}.metric:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,#f2a45e,#df754a)}.metric strong{display:block;color:var(--ink);font-size:21px;font-variant-numeric:tabular-nums;letter-spacing:.01em;margin-top:2px}.fraction{margin-top:15px;padding:15px 18px;background:linear-gradient(135deg,#fffaf5,#fff5ec);border:1px solid #efd8c5;border-radius:14px;box-shadow:0 3px 10px #8d4d2808}.fraction-label{font-size:13px;font-weight:650;letter-spacing:.025em;color:#7c624f;margin-bottom:5px}.formula{font-family:inherit;font-size:clamp(16px,2vw,20px);font-weight:600;line-height:1.5;overflow-x:auto;white-space:nowrap;padding:8px 2px}.cf-combined{display:inline-flex;align-items:center;gap:.28em;vertical-align:middle}.cf-fraction{display:inline-flex;flex-direction:column;text-align:center;align-items:stretch;vertical-align:middle;line-height:1.2}.cf-fraction>span:first-child{border-bottom:1px solid currentColor;padding:0 .24em .08em}.cf-fraction>span:last-child{padding:.08em .24em 0}.cf-whole{align-self:center}@media(max-width:600px){.wrap{padding:24px 12px 38px}h1{margin-bottom:12px}.stage{min-height:270px}.card{padding:12px;border-radius:16px}.summary{gap:8px}.metric{padding:10px 10px 10px 14px}.metric strong{font-size:18px}}
 </style>
 </head>
 <body>
 <main class="wrap">
-<h1>ユークリッドの互除法ビジュアライザ</h1>
+<h1>ユークリッドの互除法</h1>
 <section class="card">
 <div class="stage"><svg id="diagram" viewBox="0 0 800 470" role="img" aria-label="原点、ドラッグできる点A、その床関数座標と正方形分割"></svg></div>
 <div class="summary" id="summary"></div>
