@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ユークリッドの互除法ビジュアライザ</title>
+<style>
+:root{color-scheme:light;--ink:#19263b;--muted:#65738a;--line:#ead4c5;--blue:#4169d8;--bg:#fff3e8;--accent:#ed9652}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 8% 0%,#ffe2c8 0,transparent 36rem),radial-gradient(ellipse at 96% 18%,#ffead8 0,transparent 32rem),var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}.wrap{max-width:1000px;margin:auto;padding:38px 22px 58px}h1{font-size:clamp(23px,4vw,34px);letter-spacing:.015em;margin:0 0 15px;padding-left:15px;position:relative}h1:before{content:"";position:absolute;left:0;top:.18em;bottom:.18em;width:5px;border-radius:8px;background:linear-gradient(180deg,#f3a45b,#dd754a);box-shadow:0 2px 6px #d979473d}.card{background:linear-gradient(145deg,#fff 0%,#fffdfa 100%);border:1px solid #e7cbb7;border-radius:20px;padding:20px;box-shadow:0 16px 44px #8d4d2812,0 3px 10px #162b4d0a}.stage{min-height:350px;border-radius:16px;background:linear-gradient(145deg,#fffaf5,#fff4e9);border:1px solid #efd6c2;box-shadow:inset 0 1px 0 #fff,0 4px 14px #b7693010;display:grid;place-items:center;padding:12px;overflow:hidden}svg{display:block;width:100%;height:auto;max-height:500px;touch-action:none;user-select:none}.drag-dot{cursor:grab;touch-action:none}.drag-dot:active{cursor:grabbing}.summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}.metric{position:relative;overflow:hidden;background:linear-gradient(135deg,#fffaf5,#fff4e9);border:1px solid #efd8c5;border-radius:14px;padding:12px 15px 12px 18px;color:var(--muted);font-size:14px;box-shadow:0 3px 10px #8d4d2808}.metric:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,#f2a45e,#df754a)}.metric strong{display:block;color:var(--ink);font-size:21px;font-variant-numeric:tabular-nums;letter-spacing:.01em;margin-top:2px}.fraction{margin-top:15px;padding:15px 18px;background:linear-gradient(135deg,#fffaf5,#fff5ec);border:1px solid #efd8c5;border-radius:14px;box-shadow:0 3px 10px #8d4d2808}.fraction-label{font-size:13px;font-weight:650;letter-spacing:.025em;color:#7c624f;margin-bottom:5px}.formula{font-family:inherit;font-size:clamp(16px,2vw,20px);font-weight:600;line-height:1.5;overflow-x:auto;white-space:nowrap;padding:8px 2px}.cf-combined{display:inline-flex;align-items:center;gap:.28em;vertical-align:middle}.cf-fraction{display:inline-flex;flex-direction:column;text-align:center;align-items:stretch;vertical-align:middle;line-height:1.2}.cf-fraction>span:first-child{border-bottom:1px solid currentColor;padding:0 .24em .08em}.cf-fraction>span:last-child{padding:.08em .24em 0}.cf-whole{align-self:center}@media(max-width:600px){.wrap{padding:24px 12px 38px}h1{margin-bottom:12px}.stage{min-height:270px}.card{padding:12px;border-radius:16px}.summary{gap:8px}.metric{padding:10px 10px 10px 14px}.metric strong{font-size:18px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<h1>ユークリッドの互除法ビジュアライザ</h1>
+<section class="card">
+<div class="stage"><svg id="diagram" viewBox="0 0 800 470" role="img" aria-label="原点、ドラッグできる点A、その床関数座標と正方形分割"></svg></div>
+<div class="summary" id="summary"></div>
+<div class="fraction"><div class="fraction-label">連分数展開（横 ÷ 縦）</div><div class="formula" id="fraction"></div></div>
+</section>
+</main>
+<script>
+(()=>{
+ const svg=document.querySelector('#diagram');
+ let ax=377.68,ay=233.42,floorX=0,floorY=0,rects=[],gcd=1,quotients=[],drag=null,viewUnit=null,zoomFrame=0;
+ const colors=['#6c8ff0','#f3a45b','#53b99b','#cf82d8','#e36f79','#54b8cf','#9e88e8','#a9bd4d'];
+ function euclid(a,b){const q=[];while(b){const n=Math.floor(a/b),r=a%b;q.push(n);[a,b]=[b,r]}return {q,gcd:a}}
+ function calculate(){
+  floorX=Math.floor(ax);floorY=Math.floor(ay);
+  const result=euclid(floorX,floorY);quotients=result.q;gcd=result.gcd;rects=[];
+  let x=0,y=0,rw=floorX,rh=floorY,index=0;
+  for(const count of quotients){
+   const side=Math.min(rw,rh);
+   for(let k=0;k<count;k++){
+    if(rw>=rh)rects.push({x:x+k*side,y,w:side,h:side,index});
+    else rects.push({x,y:y+k*side,w:side,h:side,index});
+   }
+   index++;
+   if(rw>=rh){x+=count*side;rw-=count*side}else{y+=count*side;rh-=count*side}
+   if(!rw||!rh)break;
+  }
+ }
+ function fractionText(){
+  if(!quotients.length)return '';
+  function term(i){
+   if(i===quotients.length-1)return `<span class="cf-whole">${quotients[i]}</span>`;
+   return `<span class="cf-combined"><span class="cf-whole">${quotients[i]}</span><span>+</span><span class="cf-fraction"><span>1</span><span>${term(i+1)}</span></span></span>`;
+  }
+  return term(0);
+ }
+ function fitUnit(){return Math.max(.85,Math.min(18,430/Math.max(floorX,1),300/Math.max(floorY,1)))}
+ function tickStep(maximum){const raw=maximum/5,power=10**Math.floor(Math.log10(raw)),scaled=raw/power;return (scaled<=1?1:scaled<=2?2:scaled<=5?5:10)*power}
+ function draw(){
+  calculate();
+  const ox=92,oy=390,unit=drag?drag.unit:(viewUnit??fitUnit()),dw=floorX*unit,dh=floorY*unit,fx=ox+dw,fy=oy-dh;
+  const floatGap=Math.max(10,Math.min(26,Math.min(dw,dh)*.06)),px=fx+(ax-floorX)*unit+floatGap,py=fy-(ay-floorY)*unit-floatGap;
+  viewUnit=unit;
+  const stepX=tickStep(Math.max(floorX,20)),stepY=tickStep(Math.max(floorY,15)),xEnd=Math.ceil(Math.max(floorX,20)/stepX)*stepX,yEnd=Math.ceil(Math.max(floorY,15)/stepY)*stepY,grid=[];
+  for(let x=0;x<=xEnd;x+=stepX){const sx=ox+x*unit;grid.push(`<line x1="${sx}" y1="${oy-yEnd*unit}" x2="${sx}" y2="${oy}" stroke="#e5ebf3"/><text x="${sx}" y="${oy+22}" text-anchor="middle" font-size="12" fill="#78869b">${x}</text>`)}
+  for(let y=0;y<=yEnd;y+=stepY){const sy=oy-y*unit;grid.push(`<line x1="${ox}" y1="${sy}" x2="${ox+xEnd*unit}" y2="${sy}" stroke="#e5ebf3"/><text x="${ox-12}" y="${sy+4}" text-anchor="end" font-size="12" fill="#78869b">${y}</text>`)}
+  const squares=rects.map(r=>`<rect x="${ox+r.x*unit}" y="${oy-(r.y+r.h)*unit}" width="${r.w*unit}" height="${r.h*unit}" fill="${colors[r.index%colors.length]}" fill-opacity=".9" stroke="#f8fbff" stroke-width="2.4" vector-effect="non-scaling-stroke"><title>${r.w} × ${r.h} の正方形</title></rect>`).join('');
+  svg.innerHTML=`<defs><linearGradient id="plotBg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffdf9"/><stop offset="1" stop-color="#ffead6"/></linearGradient></defs><rect width="800" height="470" fill="url(#plotBg)"/>`+grid.join('')+`<line x1="${ox}" y1="${oy-yEnd*unit}" x2="${ox}" y2="${oy}" stroke="#53647e" stroke-width="2"/><line x1="${ox}" y1="${oy}" x2="${ox+xEnd*unit}" y2="${oy}" stroke="#53647e" stroke-width="2"/><text x="${ox+xEnd*unit-4}" y="${oy-9}" font-size="14" fill="#53647e">x</text><text x="${ox+9}" y="${oy-yEnd*unit+12}" font-size="14" fill="#53647e">y</text>`+
+   `${squares}<rect x="${ox-3.2}" y="${fy-3.2}" width="${dw+6.4}" height="${dh+6.4}" fill="none" stroke="#ffffff" stroke-width="3" vector-effect="non-scaling-stroke"/><rect x="${ox-1.2}" y="${fy-1.2}" width="${dw+2.4}" height="${dh+2.4}" fill="none" stroke="#263750" stroke-width="2.4" vector-effect="non-scaling-stroke"/>`+
+   `<line x1="${fx}" y1="${fy}" x2="${px}" y2="${py}" stroke="#4169d8" stroke-width="1.5" stroke-dasharray="3 3"/>`+
+   `<circle class="drag-dot" cx="${px}" cy="${py}" r="5.5" fill="#315ed0" stroke="white" stroke-width="2"><title>ドラッグして移動</title></circle>`+
+   `<text x="${px+10}" y="${py-10}" font-size="18" font-weight="700" fill="#243756">(${floorX}, ${floorY})</text>`;
+  document.querySelector('#summary').innerHTML=`<div class="metric">最大公約数<strong>GCD(${floorX}, ${floorY}) = ${gcd}</strong></div><div class="metric">正方形の総数<strong>${rects.length}</strong></div>`;
+  document.querySelector('#fraction').innerHTML=floorY>0?fractionText():'';
+ }
+ svg.addEventListener('pointerdown',event=>{
+  const dot=event.target.closest('.drag-dot');if(!dot)return;
+  if(zoomFrame){cancelAnimationFrame(zoomFrame);zoomFrame=0}
+  const bounds=svg.getBoundingClientRect(),unit=viewUnit??fitUnit();
+  drag={startX:ax,startY:ay,pointerX:event.clientX,pointerY:event.clientY,unit,ppuX:unit*bounds.width/800,ppuY:unit*bounds.height/470};
+  svg.setPointerCapture(event.pointerId);event.preventDefault();
+ });
+ svg.addEventListener('pointermove',event=>{
+  if(!drag)return;
+  ax=Math.max(1,Math.min(510,drag.startX+(event.clientX-drag.pointerX)/drag.ppuX));
+  ay=Math.max(1,Math.min(260,drag.startY-(event.clientY-drag.pointerY)/drag.ppuY));
+  draw();
+ });
+ function finishDrag(){
+  if(!drag)return;
+  const from=drag.unit,to=fitUnit(),started=performance.now();drag=null;
+  if(Math.abs(to-from)<.02){viewUnit=to;draw();return}
+  function animate(now){const t=Math.min(1,(now-started)/240),eased=t*t*(3-2*t);viewUnit=from+(to-from)*eased;draw();if(t<1)zoomFrame=requestAnimationFrame(animate);else zoomFrame=0}
+  zoomFrame=requestAnimationFrame(animate);
+ }
+ svg.addEventListener('pointerup',finishDrag);svg.addEventListener('pointercancel',finishDrag);
+ draw();
+})();
+</script>
+</body>
+</html>
