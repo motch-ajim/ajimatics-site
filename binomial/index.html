@@ -3,13 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#fff4e9">
-<title>(a + b)³ の展開</title>
-<style>
-:root{color-scheme:light;--ink:#19263b;--muted:#65738a;--line:#ead5c2;--orange:#e77f45;--paper:#fffdfa;--wash:#fff1e4;--gold:#e6bd52;--mint:#56b49f;--blue:#718dde}*{box-sizing:border-box}body{margin:0;color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;background:linear-gradient(155deg,#fff0e3 0%,#fff8f2 48%,#fff1e5 100%);min-height:100vh}a{color:inherit}.wrap{max-width:1040px;margin:auto;padding:40px 22px 60px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:23px}.brand{text-decoration:none;font-size:14px;font-weight:850;letter-spacing:.06em;color:#765c49}.back{text-decoration:none;color:#946143;font-size:14px;font-weight:700}h1{margin:0 0 18px;font-size:clamp(25px,4vw,34px);letter-spacing:-.025em}.card{background:linear-gradient(145deg,#fff 0%,#fffdfa 100%);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 18px 48px #8d4d2815,0 3px 10px #162b4d0a}.canvas-wrap{position:relative;overflow:hidden;border:1px solid #efd8c5;border-radius:18px;background:radial-gradient(ellipse at 50% 38%,#fffdf9 0%,#fff8f0 62%,#fff0e3 100%);box-shadow:inset 0 1px 0 #fff,0 5px 18px #9b582010}canvas{display:block;width:100%;height:clamp(330px,53vw,510px);touch-action:none;cursor:grab}canvas:active{cursor:grabbing}.equation{position:absolute;top:17px;left:0;right:0;margin:0;text-align:center;font-size:clamp(26px,4vw,38px);font-weight:720;letter-spacing:-.035em;pointer-events:none;transition:opacity .2s,transform .2s}.equation sup{font-size:.58em;vertical-align:super;line-height:0}.equation.is-hidden{opacity:0;transform:translateY(-5px)}.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:15px}.control{padding:12px 15px;background:linear-gradient(135deg,#fffaf5,#fff4e9);border:1px solid #efd8c5;border-radius:15px;box-shadow:0 3px 10px #8d4d2808}.control label{display:flex;align-items:center;justify-content:space-between;font-weight:720}.control output{color:#9d603e;font-variant-numeric:tabular-nums}.control input{display:block;width:100%;margin:12px 0 3px;accent-color:#df8751}.control.explode{grid-column:1/-1}.explode label{color:#744d37}.range-ends{display:flex;justify-content:space-between;margin-top:-7px;color:#8d8177;font-size:12px}.math{white-space:nowrap;display:inline-block;font-variant-numeric:lining-nums;letter-spacing:-.025em}.math sup{font-size:.66em;vertical-align:super;line-height:0;margin-left:.01em}@media(max-width:640px){.wrap{padding:25px 13px 38px}.card{padding:12px;border-radius:17px}canvas{height:390px}.controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.control{padding:10px}.control.explode{grid-column:1/-1}.top{margin-bottom:18px}}@media(max-width:390px){canvas{height:340px}.control label{font-size:14px}}
-</style>
+<meta name="theme-color" content="#faf6ef">
+<meta name="description" content="立方体を動かしながら、(a + b)³ の展開式の各項を体積として見るビジュアライズ。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AJIMATICS">
+<meta property="og:title" content="(a + b)³ の展開 — AJIMATICS">
+<meta property="og:description" content="立方体を動かしながら、(a + b)³ の展開式の各項を体積として見るビジュアライズ。">
+<title>(a + b)³ の展開 — AJIMATICS</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
 </head>
-<body><main class="wrap"><div class="top"><a class="brand" href="../">AJIMATICS</a><a class="back" href="../">← ビジュアライズ一覧</a></div><h1>(a + b)³ の展開</h1><section class="card" aria-label="立方体による三乗の展開"><div class="canvas-wrap"><p class="equation" id="equation"><span class="math">(a + b)<sup>3</sup></span></p><canvas id="cube" aria-label="aとbの長さを持つ立方体を8つの直方体に分けて見る図"></canvas></div><div class="controls"><div class="control"><label for="a">a の長さ <output id="aValue">2.0</output></label><input id="a" type="range" min="0.5" max="5" step="0.1" value="2"></div><div class="control"><label for="b">b の長さ <output id="bValue">1.5</output></label><input id="b" type="range" min="0.5" max="5" step="0.1" value="1.5"></div><div class="control explode"><label for="explode">立方体のまとまり <output id="explodeValue">0%</output></label><input id="explode" type="range" min="0" max="1" step="0.01" value="0" aria-label="立方体を分解する"><div class="range-ends"><span>まとまる</span><span>8つに分かれる</span></div></div></div></section></main>
+<body class="sub page-binomial"><main class="wrap">
+  <header class="site">
+    <a class="brand" href="../">AJIMATICS<small>アジマティクス</small></a>
+    <nav class="site" aria-label="サイト案内">
+      <a href="../#visualizations">ビジュアライズ一覧</a>
+      <a href="https://www.ajimatics.com/">ブログ</a>
+    </nav>
+  </header>
+  <h1>(a + b)³ の展開</h1><section class="panel" aria-label="立方体による三乗の展開"><div class="canvas-wrap"><p class="equation" id="equation"><span class="math">(a + b)<sup>3</sup></span></p><canvas id="cube" aria-label="aとbの長さを持つ立方体を8つの直方体に分けて見る図"></canvas></div><div class="controls"><div class="control"><label for="a">a の長さ <output id="aValue">2.0</output></label><input id="a" type="range" min="0.5" max="5" step="0.1" value="2"></div><div class="control"><label for="b">b の長さ <output id="bValue">1.5</output></label><input id="b" type="range" min="0.5" max="5" step="0.1" value="1.5"></div><div class="control explode"><label for="explode">立方体のまとまり <output id="explodeValue">0%</output></label><input id="explode" type="range" min="0" max="1" step="0.01" value="0" aria-label="立方体を分解する"><div class="range-ends"><span>まとまる</span><span>8つに分かれる</span></div></div></div></section></main>
 <script>
 (()=>{
 const canvas=document.querySelector('#cube'),ctx=canvas.getContext('2d'),inputA=document.querySelector('#a'),inputB=document.querySelector('#b'),inputE=document.querySelector('#explode'),equation=document.querySelector('#equation');const palette=['#e79c49','#58b6a1','#718dde','#e5c452'];let a=+inputA.value,b=+inputB.value,explode=0,rotY=-.63,rotX=.42,drag=null,dpr=1;
